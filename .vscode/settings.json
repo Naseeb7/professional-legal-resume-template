@@ -3,7 +3,13 @@
     {
       "name": "pdflatex",
       "command": "pdflatex",
-      "args": ["-synctex=1", "-interaction=nonstopmode", "%DOC%"]
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-recorder",
+        "%DOC%"
+      ]
     }
   ],
 
@@ -17,11 +23,35 @@
   "latex-workshop.latex.recipe.default": "pdflatex",
 
   "latex-workshop.latex.autoBuild.run": "onFileChange",
-
   "latex-workshop.latex.autoBuild.interval": 1000,
 
-  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.watch.files.ignore": [
+    "**/*.bbx",
+    "**/*.bbl",
+    "**/*.cbx",
+    "**/*.cfg",
+    "**/*.clo",
+    "**/*.cnf",
+    "**/*.def",
+    "**/*.dfu",
+    "**/*.enc",
+    "**/*.fd",
+    "**/*.fmt",
+    "**/*.lbx",
+    "**/*.map",
+    "**/*.mkii",
+    "**/*.pfb",
+    "**/*.tfm",
+    "**/*.vf",
+    "**/texmf-{dist,var}/**",
+    "**/Local/MiKTeX/**",
+    "**/Local/Programs/MiKTeX/**",
+    "**/Roaming/MiKTeX/**",
+    "**/Program*/MiKTeX*/**",
+    "**/.miktex/texmfs/**"
+  ],
 
+  "latex-workshop.view.pdf.viewer": "browser",
   "latex-workshop.view.pdf.ref.viewer": "tabOrBrowser",
 
   "latex-workshop.synctex.afterBuild.enabled": true
