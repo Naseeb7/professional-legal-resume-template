@@ -6,11 +6,23 @@
       "args": ["-synctex=1", "-interaction=nonstopmode", "%DOC%"]
     }
   ],
+
   "latex-workshop.latex.recipes": [
     {
       "name": "pdflatex",
       "tools": ["pdflatex"]
     }
   ],
-  "latex-workshop.latex.recipe.default": "pdflatex"
+
+  "latex-workshop.latex.recipe.default": "pdflatex",
+
+  "latex-workshop.latex.autoBuild.run": "onFileChange",
+
+  "latex-workshop.latex.autoBuild.interval": 1000,
+
+  "latex-workshop.view.pdf.viewer": "tab",
+
+  "latex-workshop.view.pdf.ref.viewer": "tabOrBrowser",
+
+  "latex-workshop.synctex.afterBuild.enabled": true
 }
