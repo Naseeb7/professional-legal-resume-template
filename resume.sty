@@ -50,19 +50,24 @@
 % Header
 % ============================================================
 
-\newcommand{\resumename}[1]{%
-    {\fontsize{23}{25}\selectfont\bfseries\color{ink}#1}\par
+\newcommand{\resumename}[2]{%
+    {\fontsize{24}{27}\selectfont
+    \bfseries
+    \color{accent}#1
+    \color{ink}\ #2}\par
     \vspace{3pt}
 }
 
 \newcommand{\resumetitle}[1]{%
-    {\fontsize{10.5}{12}\selectfont\color{accent}#1}\par
-    \vspace{5pt}
+    {\fontsize{10.8}{13}\selectfont\color{accent}#1}\par
+    \vspace{6pt}
 }
 
 \newcommand{\contactline}[1]{%
-    {\fontsize{9}{11}\selectfont\color{muted}#1}\par
+    {\fontsize{8.9}{11}\selectfont\color{muted}#1}\par
     \vspace{8pt}
+    {\color{accent}\rule{\linewidth}{0.7pt}}\par
+    \vspace{1pt}
 }
 
 % ============================================================
