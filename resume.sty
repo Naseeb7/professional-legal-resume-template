@@ -1,0 +1,100 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{resume}[2026/08/09 Professional Legal Resume Template]
+
+% ---------- Packages ----------
+\RequirePackage[left=0.62in,right=0.62in,top=0.58in,bottom=0.58in]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{setspace}
+
+% ---------- Visual system ----------
+\definecolor{ink}{HTML}{20252B}
+\definecolor{muted}{HTML}{5F6872}
+\definecolor{rule}{HTML}{C7CCD1}
+
+\renewcommand{\familydefault}{\sfdefault}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setstretch{0.98}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ink,
+  linkcolor=ink
+}
+
+% ---------- Header ----------
+\newcommand{\resumename}[1]{%
+  {\fontsize{23}{25}\selectfont\bfseries #1}\par
+  \vspace{2pt}
+}
+
+\newcommand{\resumetitle}[1]{%
+  {\fontsize{10.5}{12}\selectfont\color{muted}#1}\par
+  \vspace{4pt}
+}
+
+\newcommand{\contactline}[1]{%
+  {\fontsize{8.7}{10.5}\selectfont\color{muted}#1}\par
+  \vspace{8pt}
+}
+
+% ---------- Section headings ----------
+\titleformat{\section}
+  {\fontsize{10.2}{11.5}\selectfont\bfseries}
+  {}{0pt}{\MakeUppercase}
+  [\vspace{2pt}\color{rule}\titlerule]
+
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+% ---------- Experience ----------
+\newcommand{\experience}[4]{%
+  {\fontsize{10.1}{11.4}\selectfont\bfseries #1}\hfill
+  {\fontsize{8.8}{10.2}\selectfont\color{muted}#2}\par
+  \vspace{1pt}
+  {\fontsize{9.1}{10.5}\selectfont\itshape #3}\hfill
+  {\fontsize{8.6}{10}\selectfont\color{muted}#4}\par
+  \vspace{3pt}
+}
+
+\newenvironment{resumeitems}{
+  \begin{itemize}[
+    leftmargin=13pt,
+    itemsep=1.7pt,
+    topsep=0pt,
+    parsep=0pt,
+    partopsep=0pt,
+    label=\textbullet
+  ]
+  \fontsize{8.9}{10.7}\selectfont
+}{
+  \end{itemize}
+}
+
+% ---------- Education ----------
+\newcommand{\education}[4]{%
+  {\fontsize{9.7}{11}\selectfont\bfseries #1}\hfill
+  {\fontsize{8.7}{10.2}\selectfont\color{muted}#2}\par
+  {\fontsize{8.9}{10.5}\selectfont #3}\hfill
+  {\fontsize{8.5}{10}\selectfont\color{muted}#4}\par
+  \vspace{2pt}
+}
+
+% ---------- Compact metadata ----------
+\newcommand{\compactline}[2]{%
+  {\fontsize{8.9}{10.8}\selectfont\bfseries #1:}%
+  {\fontsize{8.9}{10.8}\selectfont #2}\par
+  \vspace{2pt}
+}
+
+\newcommand{\skilllist}[1]{%
+  {\fontsize{8.9}{10.8}\selectfont #1}\par
+}
+
+\pagestyle{empty}
