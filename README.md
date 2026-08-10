@@ -482,7 +482,4 @@ Whether the generated PDF is committed is a project-level choice.
 
 ## License
 
-Add the project's chosen license here.
-
-If you publish this template publicly, include a `LICENSE` file in the
-repository and specify the license name here.
+This template is licensed under the [MIT License](LICENSE).
