@@ -15,6 +15,9 @@
 \RequirePackage[hidelinks]{hyperref}
 \RequirePackage{setspace}
 
+\RequirePackage{setspace}
+
+\makeatletter
 % ============================================================
 % Typography
 % ============================================================
@@ -97,12 +100,23 @@
 % Competency List
 % ============================================================
 
+\newif\ifskillfirst
+
 \newcommand{\skilllist}[1]{%
     {\fontsize{9.4}{11.8}\selectfont
-    \color{ink}#1}\par
+    \color{ink}%
+    \skillfirsttrue
+    \@for\skillitem:=#1\do{%
+        \ifskillfirst
+            \skillitem
+            \skillfirstfalse
+        \else
+            \hspace{0.30em}\textbullet\hspace{0.08em}\skillitem
+        \fi
+    }%
+    }\par
     \vspace{2pt}
 }
-
 % ============================================================
 % Experience
 % ============================================================
@@ -168,3 +182,5 @@
 % ============================================================
 
 \pagestyle{empty}
+
+\makeatother
