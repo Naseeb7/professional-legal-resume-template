@@ -75,14 +75,23 @@
 % ============================================================
 
 \titleformat{\section}
-    {\fontsize{10.2}{11.5}\selectfont\bfseries\color{accent}}
-    {}{0pt}{\MakeUppercase}
-    [\vspace{2pt}\color{rule}\titlerule]
+{\fontsize{10.2}{11.5}\selectfont\bfseries\color{accent}}
+{}{0pt}{\MakeUppercase}
+[\vspace{2pt}\color{rule}\titlerule]
 
 \titlespacing*{\section}
-    {0pt}
-    {12pt}
-    {6pt}
+{0pt}
+{12pt}
+{6pt}
+
+% ============================================================
+% Summary
+% ============================================================
+
+\newcommand{\summarytext}[1]{%
+    {\fontsize{9.5}{11.8}\selectfont
+    \color{ink}#1}\par
+}
 
 % ============================================================
 % Experience
