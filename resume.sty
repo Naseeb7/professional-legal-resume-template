@@ -15,6 +15,7 @@
 \RequirePackage[hidelinks]{hyperref}
 \RequirePackage{setspace}
 \RequirePackage{xstring}
+\RequirePackage{fancyhdr}
 
 \makeatletter
 
@@ -243,9 +244,18 @@
 }
 
 % ============================================================
-% Page
+% Footer
 % ============================================================
 
-\pagestyle{empty}
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyfoot[C]{%
+    {\fontsize{7.5}{9}\selectfont
+    \color{muted} \thepage}
+}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
 
 \makeatother
