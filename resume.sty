@@ -56,14 +56,14 @@
 
 % Section-level spacing
 \newlength{\sectiontopspace}
-\setlength{\sectiontopspace}{11pt}
+\setlength{\sectiontopspace}{13pt}
 
 \newlength{\sectionafterspace}
-\setlength{\sectionafterspace}{5pt}
+\setlength{\sectionafterspace}{7pt}
 
 % Standard entry spacing
 \newlength{\entryspace}
-\setlength{\entryspace}{5pt}
+\setlength{\entryspace}{7pt}
 
 % Experience-specific spacing
 \newlength{\experienceheadspace}
@@ -155,7 +155,7 @@
         \fi
     }%
     }\par
-    \vspace{\compactspace}
+    \addvspace{\compactspace}
 }
 
 % ============================================================
@@ -192,14 +192,19 @@
     \fontsize{9.3}{11.2}\selectfont
 }{
     \end{itemize}
-    \vspace{\experienceentryspace}
+    \addvspace{\experienceentryspace}
 }
 
 % ============================================================
-% Education
+% Generic Resume Entry
 % ============================================================
 
-\newcommand{\education}[4]{%
+% #1 = primary title
+% #2 = right-side metadata
+% #3 = secondary information
+% #4 = right-side secondary information
+
+\newcommand{\resumeentry}[4]{%
     {\fontsize{9.8}{11.3}\selectfont
     \bfseries\color{ink}#1}
     \hfill
@@ -208,12 +213,13 @@
 
     \vspace{\compactspace}
 
-    {\fontsize{9}{10.8}\selectfont#3}
+    {\fontsize{9}{10.8}\selectfont
+    \color{ink}#3}
     \hfill
     {\fontsize{8.7}{10.3}\selectfont
     \color{muted}#4}\par
 
-    \vspace{\entryspace}
+    \addvspace{\entryspace}
 }
 
 % ============================================================
@@ -224,7 +230,7 @@
     {\fontsize{9}{10.8}\selectfont
     \bfseries\color{ink}#1:}
     {\fontsize{9}{10.8}\selectfont#2}\par
-    \vspace{\compactspace}
+    \addvspace{\compactspace}
 }
 
 % ============================================================
@@ -252,7 +258,7 @@
 
 \fancyfoot[C]{%
     {\fontsize{7.5}{9}\selectfont
-    \color{muted} \thepage}
+    \color{muted}\thepage}%
 }
 
 \renewcommand{\headrulewidth}{0pt}
