@@ -14,8 +14,7 @@
 \RequirePackage{titlesec}
 \RequirePackage[hidelinks]{hyperref}
 \RequirePackage{setspace}
-
-\RequirePackage{setspace}
+\RequirePackage{xstring}
 
 \makeatletter
 % ============================================================
@@ -77,15 +76,22 @@
 % Section Headings
 % ============================================================
 
+\newcommand{\sectionheading}[1]{%
+    \StrLeft{#1}{3}[\sectionaccent]%
+    \StrGobbleLeft{#1}{3}[\sectionrest]%
+    {\color{accent}\MakeUppercase{\sectionaccent}}%
+    {\color{ink}\MakeUppercase{\sectionrest}}%
+}
+
 \titleformat{\section}
-{\fontsize{10.2}{11.5}\selectfont\bfseries\color{accent}}
-{}{0pt}{\MakeUppercase}
-[\vspace{2pt}\color{rule}\titlerule]
+    {\fontsize{11}{12.5}\selectfont\bfseries}
+    {}{0pt}{\sectionheading}
+    [\vspace{2pt}\color{rule}\titlerule]
 
 \titlespacing*{\section}
-{0pt}
-{12pt}
-{6pt}
+    {0pt}
+    {12pt}
+    {6pt}
 
 % ============================================================
 % Summary
@@ -117,23 +123,10 @@
     }\par
     \vspace{2pt}
 }
+
 % ============================================================
 % Experience
 % ============================================================
-
-\newcommand{\experience}[4]{%
-    {\fontsize{10.1}{11.5}\selectfont\bfseries\color{ink}#1}
-    \hfill
-    {\fontsize{8.8}{10.3}\selectfont\color{muted}#2}\par
-
-    \vspace{1.5pt}
-
-    {\fontsize{9.1}{10.7}\selectfont\color{muted}#3}
-    \hfill
-    {\fontsize{8.6}{10.2}\selectfont\color{muted}#4}\par
-
-    \vspace{5pt}
-}
 
 \newenvironment{resumeitems}{
     \begin{itemize}[
@@ -147,6 +140,24 @@
     \fontsize{9.3}{11.2}\selectfont
 }{
     \end{itemize}
+}
+
+\newcommand{\experience}[4]{%
+    {\fontsize{10}{11.5}\selectfont
+    \bfseries\color{ink}#1}
+    \hfill
+    {\fontsize{8.8}{10.3}\selectfont
+    \color{muted}#2}\par
+
+    \vspace{1.5pt}
+
+    {\fontsize{9.1}{10.7}\selectfont
+    \color{muted}#3}
+    \hfill
+    {\fontsize{8.6}{10.2}\selectfont
+    \color{muted}#4}\par
+
+    \vspace{5pt}
 }
 
 % ============================================================
