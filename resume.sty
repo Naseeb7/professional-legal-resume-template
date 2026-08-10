@@ -4,6 +4,11 @@
 % ============================================================
 % Packages
 % ============================================================
+%
+% These packages provide the template's layout, typography,
+% colors, lists, section formatting, hyperlinks, spacing,
+% string manipulation, and footer functionality.
+% ============================================================
 
 \RequirePackage[left=0.65in,right=0.65in,top=0.60in,bottom=0.60in]{geometry}
 \RequirePackage[T1]{fontenc}
@@ -22,11 +27,27 @@
 % ============================================================
 % Typography
 % ============================================================
+%
+% The template uses Fira Sans throughout the resume.
+% Change the font package above and this default only if you
+% want to change the template's typography.
+% ============================================================
 
 \renewcommand{\familydefault}{\sfdefault}
 
 % ============================================================
 % Color System
+% ============================================================
+%
+% Main design colors:
+%
+%   ink    = primary text
+%   muted  = secondary text / metadata
+%   accent = headings, links, and visual emphasis
+%   rule   = subtle section divider
+%
+% To customize the template's color palette, change the HEX
+% values below.
 % ============================================================
 
 \definecolor{ink}{HTML}{20262B}
@@ -38,6 +59,10 @@
 
 % ============================================================
 % Global Document Settings
+% ============================================================
+%
+% These settings control document-wide paragraph indentation,
+% paragraph spacing, line spacing, and hyperlink appearance.
 % ============================================================
 
 \setlength{\parindent}{0pt}
@@ -53,19 +78,36 @@
 % ============================================================
 % Spacing System
 % ============================================================
+%
+% Keep spacing centralized here instead of adding arbitrary
+% spacing values throughout individual components.
+%
+% Section-level spacing:
+%   sectiontopspace   = space before a section heading
+%   sectionafterspace = space between heading and content
+%
+% Standard entry spacing:
+%   entryspace = space between generic resume entries
+%
+% Experience-specific spacing:
+%   experienceheadspace  = organization → role
+%   experiencebulletspace = role → first bullet
+%   experienceitemspace = bullet → bullet
+%   experienceentryspace = experience → next experience
+%
+% Compact spacing:
+%   compactspace = small spacing used by compact components
+% ============================================================
 
-% Section-level spacing
 \newlength{\sectiontopspace}
 \setlength{\sectiontopspace}{13pt}
 
 \newlength{\sectionafterspace}
 \setlength{\sectionafterspace}{7pt}
 
-% Standard entry spacing
 \newlength{\entryspace}
 \setlength{\entryspace}{7pt}
 
-% Experience-specific spacing
 \newlength{\experienceheadspace}
 \setlength{\experienceheadspace}{0pt}
 
@@ -78,12 +120,24 @@
 \newlength{\experienceentryspace}
 \setlength{\experienceentryspace}{9pt}
 
-% Compact component spacing
 \newlength{\compactspace}
 \setlength{\compactspace}{3pt}
 
 % ============================================================
 % Header
+% ============================================================
+%
+% \resumename{First Name}{Last Name}
+%
+% Arguments:
+%   #1 = first / given name
+%   #2 = last name
+%
+% The second argument is intentionally bold so the candidate's
+% surname receives stronger visual emphasis.
+%
+% Example:
+%   \resumename{John}{Doe}
 % ============================================================
 
 \newcommand{\resumename}[2]{%
@@ -92,22 +146,91 @@
     \vspace{3pt}
 }
 
+% ============================================================
+% Resume Title
+% ============================================================
+%
+% \resumetitle{Professional Title}
+%
+% Arguments:
+%   #1 = professional title / headline
+%
+% Example:
+%   \resumetitle{Advocate | Legal Researcher}
+%
+% The title uses the accent color automatically.
+% ============================================================
+
 \newcommand{\resumetitle}[1]{%
     {\fontsize{10.8}{13}\selectfont
     \color{accent}#1}\par
     \vspace{6pt}
 }
 
+% ============================================================
+% Contact Line
+% ============================================================
+%
+% \contactline{...}
+%
+% Contains one or more \contactitem commands.
+% The separator and its spacing are added automatically.
+%
+% Example:
+%
+% \contactline{%
+%     \contactitem{Bhubaneswar, Odisha}
+%     \contactitem{\href{tel:+911234567890}{+91 12345 67890}}
+%     \contactitem{\href{mailto:name@example.com}{name@example.com}}
+% }
+%
+% Optional contact items can be added as needed:
+%
+% \contactitem{\href{https://example.com}{example.com}}
+% \contactitem{\href{https://linkedin.com/in/example}{LinkedIn}}
+%
+% Users should not add \textbar or separator spacing manually.
+% ============================================================
+
+\newif\ifcontactfirst
+
 \newcommand{\contactline}[1]{%
     {\fontsize{8.9}{11}\selectfont
-    \color{muted}#1}\par
+    \color{muted}%
+    \contactfirsttrue
+    #1%
+    }\par
     \vspace{8pt}
     {\color{accent}\rule{\linewidth}{0.7pt}}\par
     \vspace{1pt}
 }
 
+\newcommand{\contactitem}[1]{%
+    \ifcontactfirst
+        #1%
+        \contactfirstfalse
+    \else
+        \hspace{0.55em}{\color{muted}\textbar}\hspace{0.55em}#1%
+    \fi
+}
+
 % ============================================================
 % Section Headings
+% ============================================================
+%
+% Section headings automatically use:
+%
+%   First three characters = accent color
+%   Remaining characters  = primary ink color
+%
+% This styling is applied globally through \section, so individual
+% section files do not need to manually style their headings.
+%
+% Example:
+%   \section{Experience}
+%
+% The first three characters of "EXPERIENCE" receive the accent
+% color automatically.
 % ============================================================
 
 \newcommand{\sectionheading}[1]{%
@@ -130,6 +253,20 @@
 % ============================================================
 % Summary
 % ============================================================
+%
+% \summarytext{Summary paragraph}
+%
+% Arguments:
+%   #1 = complete professional summary
+%
+% Example:
+%   \summarytext{
+%       Advocate with experience in legal research, drafting,
+%       litigation support, and client advisory work.
+%   }
+%
+% Keep the summary as a single concise paragraph.
+% ============================================================
 
 \newcommand{\summarytext}[1]{%
     {\fontsize{9.5}{11.8}\selectfont
@@ -137,7 +274,24 @@
 }
 
 % ============================================================
-% Inline Lists
+% Inline Skill List
+% ============================================================
+%
+% \skilllist{Skill One, Skill Two, Skill Three}
+%
+% Pass skills as a comma-separated list.
+% The template automatically inserts centered bullets between
+% the items.
+%
+% Do NOT add bullets manually.
+%
+% Example:
+%   \skilllist{
+%       Legal Research,
+%       Contract Drafting,
+%       Litigation Support,
+%       Case Management
+%   }
 % ============================================================
 
 \newif\ifskillfirst
@@ -161,6 +315,34 @@
 % ============================================================
 % Experience
 % ============================================================
+%
+% \experience{Organization}{Dates}{Role}{Location}
+%
+% Arguments:
+%   #1 = organization / employer
+%   #2 = employment dates
+%   #3 = role / position
+%   #4 = location or secondary metadata
+%
+% Follow every \experience command with a resumeitems
+% environment containing the relevant bullet points.
+%
+% Example:
+%
+%   \experience
+%       {Example Law Firm}
+%       {2022--2025}
+%       {Associate}
+%       {Bhubaneswar, Odisha}
+%
+%   \begin{resumeitems}
+%       \item Conducted legal research and prepared case materials.
+%       \item Assisted with client matters and court proceedings.
+%   \end{resumeitems}
+%
+% The spacing between the role and the first bullet is controlled
+% separately through \experiencebulletspace.
+% ============================================================
 
 \newcommand{\experience}[4]{%
     {\fontsize{10}{11.5}\selectfont
@@ -180,6 +362,25 @@
     \vspace{\experiencebulletspace}
 }
 
+% ============================================================
+% Experience Bullet List
+% ============================================================
+%
+% Use immediately after an \experience command.
+%
+% Example:
+%
+%   \begin{resumeitems}
+%       \item Conducted legal research across relevant statutes
+%             and case law.
+%       \item Prepared pleadings and supporting documentation.
+%       \item Assisted with hearings and client representation.
+%   \end{resumeitems}
+%
+% Add or remove \item entries as needed.
+% Do not create a separate list environment for each bullet.
+% ============================================================
+
 \newenvironment{resumeitems}{
     \begin{itemize}[
         leftmargin=14pt,
@@ -198,25 +399,49 @@
 % ============================================================
 % Generic Resume Entry
 % ============================================================
-
-% #1 = primary title
-% #2 = right-side metadata
-% #3 = secondary information
-% #4 = right-side secondary information
+%
+% Reusable two-line component for sections such as:
+%
+%   - Education
+%   - Bar Council Enrollment
+%   - Professional Development
+%   - Certifications
+%   - Awards
+%
+% Arguments:
+%   #1 = primary title
+%   #2 = right-side primary metadata
+%   #3 = secondary information
+%   #4 = right-side secondary metadata
+%
+% The primary right-side metadata uses the accent color.
+% The secondary right-side metadata uses the muted color.
+%
+% Both right-side metadata values are intentionally smaller
+% than the main entry text.
+%
+% Example:
+%
+% \resumeentry
+%     {Bachelor of Laws (LL.B.)}
+%     {2019--2022}
+%     {Example University}
+%     {Bhubaneswar, Odisha}
+% ============================================================
 
 \newcommand{\resumeentry}[4]{%
     {\fontsize{9.8}{11.3}\selectfont
     \bfseries\color{ink}#1}
     \hfill
-    {\fontsize{8.8}{10.4}\selectfont
-    \color{muted}#2}\par
+    {\fontsize{8.3}{9.8}\selectfont
+    \color{accent}#2}\par
 
     \vspace{\compactspace}
 
     {\fontsize{9}{10.8}\selectfont
     \color{ink}#3}
     \hfill
-    {\fontsize{8.7}{10.3}\selectfont
+    {\fontsize{8.1}{9.6}\selectfont
     \color{muted}#4}\par
 
     \addvspace{\entryspace}
@@ -224,6 +449,21 @@
 
 % ============================================================
 % Compact Metadata
+% ============================================================
+%
+% \compactline{Label}{Value}
+%
+% Use for short label/value information that does not require
+% the two-line \resumeentry structure.
+%
+% Arguments:
+%   #1 = label
+%   #2 = value
+%
+% Example:
+%   \compactline{Bar Enrollment}{Odisha State Bar Council}
+%
+% The label is automatically bolded.
 % ============================================================
 
 \newcommand{\compactline}[2]{%
@@ -236,6 +476,28 @@
 % ============================================================
 % Languages
 % ============================================================
+%
+% \languageitem{Language}{Proficiency}
+%
+% Arguments:
+%   #1 = language
+%   #2 = proficiency level
+%
+% Example:
+%   \languageitem{English}{Fluent}
+%
+% Use \languageseparator between language items.
+%
+% Example:
+%   \languageitem{English}{Fluent}
+%   \languageseparator
+%   \languageitem{Hindi}{Fluent}
+%   \languageseparator
+%   \languageitem{Odia}{Native}
+%
+% The language is ink, the bullet is accent, and the proficiency
+% is muted.
+% ============================================================
 
 \newcommand{\languageitem}[2]{%
     {\fontsize{9.3}{11.2}\selectfont
@@ -245,12 +507,33 @@
     \color{muted}#2}%
 }
 
+% ============================================================
+% Language Separator
+% ============================================================
+%
+% Place between language items to create the vertical separator.
+%
+% Example:
+%   \languageitem{English}{Fluent}
+%   \languageseparator
+%   \languageitem{Hindi}{Fluent}
+% ============================================================
+
 \newcommand{\languageseparator}{%
     {\color{muted}\hspace{0.55em}\textbar\hspace{0.55em}}%
 }
 
 % ============================================================
 % Footer
+% ============================================================
+%
+% Displays only the page number in the footer.
+%
+% The footer is intentionally minimal so it does not compete
+% with the resume content.
+%
+% No candidate name, copyright notice, or decorative rule is
+% added to the candidate-facing resume.
 % ============================================================
 
 \pagestyle{fancy}
